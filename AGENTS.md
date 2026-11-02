@@ -6,6 +6,7 @@
 
 PHP-Vokabeltrainer ("Lernkartei"), vanilla PHP + JS, kein Framework, kein Build-Schritt.
 Ausführliche Doku: `DOKU.md` (Architektur, Sicherheit) und `admin-doku.php` (HTML-Variante, live verlinkt).
+Handgriffe mit fertigen Befehlen: `FAQ.md`. Offene Aufgaben: `TODO.md` (Erledigtes in `ERLEDIGT.md`).
 
 Themen: [go](~/KI-Projekte/themen/go.md), [web](~/KI-Projekte/themen/web.md) — Querschnittswissen, vor Arbeit am Thema lesen
 

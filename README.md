@@ -37,6 +37,8 @@ kartei/
 ├── config.php.example    # Vorlage für Secrets (Google Client ID, Admin Sub-IDs)
 ├── config.php            # Lokale Secrets (NICHT im Git-Repository!)
 ├── DOKU.md               # Ausführliche Architektur- & Sicherheitsdokumentation
+├── FAQ.md                # Wie löse ich …? (fertige Befehle)
+├── TODO.md               # Offene Punkte
 ├── AGENTS.md             # Werkzeug-neutrale Regeln für KI-Assistenten
 ├── convert_excel_vokabeln.py # Python-Skript für Excel-zu-CSV Importe
 ├── latein_Gym3.csv       # Aktive Vokabeldateien (automatisch im Dropdown)
@@ -78,4 +80,4 @@ ssh go 'php -l go.p5k.eu/kartei/kartei.php'
 
 ---
 
-*Dokumentation aktualisiert: 08.09.2026*
+*Dokumentation aktualisiert: 02.11.2026*
