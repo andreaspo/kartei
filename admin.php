@@ -252,6 +252,7 @@ usort($progressRows, function($a, $b) {
     <meta charset="utf-8" />
     <title>Lernkartei – Admin</title>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script><?php readfile(__DIR__ . '/p5k-theme.js'); /* einheitlicher Hell/Dunkel-Schalter, kanonisch: ~/KI-Projekte/tools/theme */ ?></script>
     <style>
         * { box-sizing: border-box; }
         body { font-family: -apple-system, sans-serif; margin: 0; padding: 0.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color: #1a202c; }
@@ -273,6 +274,18 @@ usort($progressRows, function($a, $b) {
         .row-actions { display: flex; gap: 6px; }
         .row-actions form { flex: 1; margin: 0; }
         .row-actions input, .row-actions select { margin-bottom: 0; }
+
+        .top-bar { margin-right: 48px; } /* Platz für den Hell/Dunkel-Knopf oben rechts */
+        /* Dunkler Modus – nur aktiv, wenn p5k-theme.js data-theme="dark" setzt (16.11.2026, Claude Code Opus 5.5) */
+        [data-theme="dark"] body { background: linear-gradient(135deg, #1e1b4b 0%, #2e1065 100%); color: #e5e7eb; }
+        [data-theme="dark"] .card-panel, [data-theme="dark"] .flashcard { background: #1f2937; color: #e5e7eb; border-color: #374151; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+        [data-theme="dark"] select, [data-theme="dark"] input, [data-theme="dark"] textarea { background: #111827; color: #e5e7eb; border-color: #374151; }
+        [data-theme="dark"] [style*="color:#718096"], [data-theme="dark"] [style*="color:#a0aec0"] { color: #9ca3af !important; }
+        [data-theme="dark"] [style*="background:#e2e8f0"] { background: #374151 !important; color: #e5e7eb !important; }
+        [data-theme="dark"] [style*="color:#667eea"] { color: #a5b4fc !important; }
+        [data-theme="dark"] .message { background: #111827; }
+        [data-theme="dark"] th, [data-theme="dark"] td { border-bottom-color: #374151; }
+        [data-theme="dark"] code { background: #111827; }
     </style>
 </head>
 <body>

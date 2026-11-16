@@ -157,6 +157,7 @@ $isLoggedIn = isset($_SESSION['user_id']) || $isGuest;
     <title>Lernkartei Pro</title>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script><?php readfile(__DIR__ . '/p5k-theme.js'); /* einheitlicher Hell/Dunkel-Schalter, kanonisch: ~/KI-Projekte/tools/theme */ ?></script>
     <style>
         /* Styles identisch wie in deiner Version, nur Card-Panel leicht optimiert */
         * { box-sizing: border-box; }
@@ -175,6 +176,17 @@ $isLoggedIn = isset($_SESSION['user_id']) || $isGuest;
         #definition { display: none; margin-top: 1.5rem; border-top: 2px solid #f0f4f8; padding-top: 1rem; width: 100%; font-size: 1.4rem; color: #4a5568; }
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; background: rgba(255,255,255,0.9); padding: 10px; border-radius: 8px; margin-top: 10px; }
         #login-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; display: flex; justify-content: center; align-items: center; flex-direction: column; color: white; }
+
+        .user-bar { margin-right: 48px; } /* Platz für den Hell/Dunkel-Knopf oben rechts */
+        /* Dunkler Modus – nur aktiv, wenn p5k-theme.js data-theme="dark" setzt (16.11.2026, Claude Code Opus 5.5) */
+        [data-theme="dark"] body { background: linear-gradient(135deg, #1e1b4b 0%, #2e1065 100%); color: #e5e7eb; }
+        [data-theme="dark"] .card-panel, [data-theme="dark"] .flashcard { background: #1f2937; color: #e5e7eb; border-color: #374151; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+        [data-theme="dark"] select, [data-theme="dark"] input, [data-theme="dark"] textarea { background: #111827; color: #e5e7eb; border-color: #374151; }
+        [data-theme="dark"] [style*="color:#718096"], [data-theme="dark"] [style*="color:#a0aec0"] { color: #9ca3af !important; }
+        [data-theme="dark"] [style*="background:#e2e8f0"] { background: #374151 !important; color: #e5e7eb !important; }
+        [data-theme="dark"] [style*="color:#667eea"] { color: #a5b4fc !important; }
+        [data-theme="dark"] #definition { color: #d1d5db; border-top-color: #374151; }
+        [data-theme="dark"] .stats-grid { background: rgba(31,41,55,0.92); color: #e5e7eb; }
     </style>
 </head>
 <body>
