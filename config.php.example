@@ -10,4 +10,7 @@ $authorizedUsers = [
 ];
 
 // DEBUG MODUS: true = an, false = aus
-$debugMode = true;
+$debugMode = false;
+
+// Optional: ntfy-Token (tk_…) für Meldungen an ntfy.p5k.eu/kids-todos (Server steht auf deny-all)
+$ntfyToken = "";

@@ -8,6 +8,24 @@ Git-Historie, Live-Seite <https://go.p5k.eu/kartei/> (nur lesende HTTP-Abrufe, `
 Rohbefunde: `python3 "$HOME/KI-Projekte/tools/scripts/code_sicherheit.py" "$HOME/KI-Projekte/kartei"`
 (0 hoch · 1 mittel · 2 niedrig). Die Funde unten stammen überwiegend aus der Prüfung von Hand.
 
+## Umsetzung (28.11.2026, nach Freigabe)
+
+H1, M1–M4 und N1–N3 behoben und live auf `go` ausgerollt; Sicherungen der vorherigen Fassungen
+liegen dort als `*.bak-20261128_224228`. Gegenprobe (HTTP-Codes nach dem Deploy):
+
+| Pfad | vorher | nachher |
+|---|---|---|
+| `storage/` (Verzeichnisliste) | 200 | **403** |
+| `AGENTS.md`, `config.php.example`, `convert2.py`, `prompt.txt`, `.gitignore` | 200/500 | **403** |
+| `old-latein/`, `ITIL/` (Verzeichnislisten) | — | **403** |
+| `kartei.php`, CSV-Dateien, `p5k-theme.js` | 200 | 200 |
+| `admin.php` ohne Anmeldung | 302 | 302 |
+
+Session-Cookie jetzt `secure; HttpOnly; SameSite=Lax`; `reportParseError` ohne Session → `ignored`;
+`save` mit unbekannter CSV → abgelehnt; live `$debugMode = false`.
+**Offen:** ob `kids-todos` ohne Token Meldungen annimmt — sonst `$ntfyToken` in `config.php` auf `go`
+eintragen (Token-Weg: `~/KI-Projekte/CLAUDE.md`, Abschnitt ntfy). Fehlschläge stehen jetzt im PHP-Error-Log.
+
 ## Zusammenfassung
 
 | Stufe | Anzahl | Kern |

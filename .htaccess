@@ -1,0 +1,6 @@
+# Sicherheitsbericht 28.11.2026 (docs/SICHERHEIT-2026-11-28.md, H1/M4)
+# Keine Verzeichnislisten; Doku, Hilfsskripte und versteckte Dateien nicht ausliefern.
+Options -Indexes
+<FilesMatch "(\.(md|example|py|txt|xlsx)$|^\.)">
+    Require all denied
+</FilesMatch>

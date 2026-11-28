@@ -1,4 +1,6 @@
 <?php
+// Session-Cookie härten (Sicherheitsbericht 28.11.2026, N2)
+session_set_cookie_params(['httponly' => true, 'secure' => !empty($_SERVER['HTTPS']), 'samesite' => 'Lax']);
 session_start();
 if (file_exists('config.php')) {
     include 'config.php';

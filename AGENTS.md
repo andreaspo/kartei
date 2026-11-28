@@ -78,6 +78,12 @@ mitbedacht werden: Jeder neue Auszug beginnt bei Fach 1.
   `&&`-Befehlen ohne Fehlermeldung. Bei Hänger: einzelne, einfache Befehle statt Ketten verwenden,
   nicht von einem echten Fehler ausgehen, sondern mit frischem Einzelbefehl erneut prüfen.
 - Nach jedem PHP-Deploy: `php -l` auf dem Server, dann Live-Test (curl/Browser).
+- **Zugriffsschutz** (seit 28.11.2026, `docs/SICHERHEIT-2026-11-28.md`): `.htaccess` sperrt
+  Verzeichnislisten sowie `*.md`, `*.py`, `*.txt`, `*.xlsx`, `*.example` und versteckte Dateien;
+  `storage/.htaccess` sperrt den Lernstand-Ordner ganz (PHP liest ihn serverseitig). Gegenprobe:
+  `curl -s -o /dev/null -w '%{http_code}' https://go.p5k.eu/kartei/storage/` → `403`.
+- `config.php` auf `go`: `$debugMode = false`; optional `$ntfyToken` für die CSV-Fehlermeldung an
+  `ntfy.p5k.eu/kids-todos` (Server steht auf `deny-all`, ohne Token landet ein 403 im PHP-Error-Log).
 
 ## Boundaries
 

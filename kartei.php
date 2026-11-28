@@ -1,4 +1,6 @@
 <?php
+// Session-Cookie härten (Sicherheitsbericht 28.11.2026, N2)
+session_set_cookie_params(['httponly' => true, 'secure' => !empty($_SERVER['HTTPS']), 'samesite' => 'Lax']);
 session_start();
 if (file_exists('config.php')) {
     include 'config.php';
@@ -6,7 +8,7 @@ if (file_exists('config.php')) {
     // Fallback falls config.php fehlt (nur für Testzwecke, sollte im Live-Betrieb existieren)
     $authorizedUsers = [];
     $googleClientId = "";
-    $debugMode = true;
+    $debugMode = false;
 }
 
 if (isset($debugMode) && $debugMode) {
@@ -15,7 +17,7 @@ if (isset($debugMode) && $debugMode) {
 }
 
 $storageDir = __DIR__ . DIRECTORY_SEPARATOR . 'storage';
-if (!is_dir($storageDir)) mkdir($storageDir, 0777, true);
+if (!is_dir($storageDir)) mkdir($storageDir, 0750, true);
 
 // Prüft ein Google-ID-Token über Googles tokeninfo-Endpunkt (Signatur, aud, iss, exp).
 // Gibt das Payload-Array zurück, wenn gültig, sonst null.
@@ -47,10 +49,14 @@ function verifyGoogleIdToken($idToken, $expectedAud) {
     return $payload;
 }
 
-// Schickt eine Textnachricht an einen ntfy-Topic (offener Endpunkt, kein Auth nötig).
+// Schickt eine Textnachricht an einen ntfy-Topic. ntfy.p5k.eu steht auf deny-all:
+// ohne $ntfyToken (config.php) antwortet der Server ggf. mit 403 -> wird ins Error-Log geschrieben.
 function sendNtfyNotification($message, $title) {
+    global $ntfyToken;
     $url = 'https://ntfy.p5k.eu/kids-todos';
+    $title = str_replace(["\r", "\n"], ' ', $title);
     $headers = ['Title: ' . $title, 'Content-Type: text/plain; charset=utf-8'];
+    if (!empty($ntfyToken)) $headers[] = 'Authorization: Bearer ' . $ntfyToken;
     if (function_exists('curl_init')) {
         $ch = curl_init($url);
         curl_setopt_array($ch, [
@@ -61,7 +67,9 @@ function sendNtfyNotification($message, $title) {
             CURLOPT_TIMEOUT => 5,
         ]);
         curl_exec($ch);
+        $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
+        if ($code < 200 || $code >= 300) error_log("kartei: ntfy-Meldung fehlgeschlagen (HTTP $code)");
     } elseif (ini_get('allow_url_fopen')) {
         $context = stream_context_create(['http' => [
             'method' => 'POST',
@@ -69,11 +77,16 @@ function sendNtfyNotification($message, $title) {
             'content' => $message,
             'timeout' => 5,
         ]]);
-        @file_get_contents($url, false, $context);
+        if (@file_get_contents($url, false, $context) === false) error_log("kartei: ntfy-Meldung fehlgeschlagen");
     }
 }
 
-$isAdmin = isset($_SESSION['user_id']) && in_array($_SESSION['user_id'], $authorizedUsers);
+// Nur Dateinamen zulassen, die als CSV im Lernordner liegen (Sicherheitsbericht M2/M3).
+function isKnownCsv($name) {
+    return is_string($name) && in_array($name, glob("*.csv"), true);
+}
+
+$isAdmin = isset($_SESSION['user_id']) && in_array($_SESSION['user_id'], $authorizedUsers, true);
 
 // Upload/Merge/Datei-Verwaltung sind nach admin.php umgezogen (konsolidierter Admin-Bereich).
 
@@ -113,10 +126,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 $jsonInput = json_decode(file_get_contents('php://input'), true);
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($jsonInput['action']) && $jsonInput['action'] === 'save') {
     header('Content-Type: application/json');
+    $progressJson = json_encode($jsonInput['progress'] ?? null);
+    if (!isKnownCsv($jsonInput['csvFile'] ?? null) || strlen($progressJson) > 200000) {
+        echo json_encode(["status" => "error", "message" => "Ungültige Datei oder zu groß"]); exit;
+    }
     if (isset($_SESSION['user_id']) || !empty($_SESSION['guest_mode'])) {
         $userKey = $_SESSION['user_id'] ?? 'guest';
         $filename = $storageDir . DIRECTORY_SEPARATOR . 'prog_' . $userKey . '_' . md5($jsonInput['csvFile']) . '.json';
-        file_put_contents($filename, json_encode($jsonInput['progress']));
+        file_put_contents($filename, $progressJson);
         echo json_encode(["status" => "saved"]);
     }
     exit;
@@ -126,7 +143,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($jsonInput['action']) && $jso
 // entdeckt hat, und meldet sie gebündelt (eine Nachricht pro Ladevorgang) an ntfy.
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($jsonInput['action']) && $jsonInput['action'] === 'reportParseError') {
     header('Content-Type: application/json');
-    $csvFile = $jsonInput['csvFile'] ?? 'unbekannt';
+    $csvFile = $jsonInput['csvFile'] ?? '';
+    $hasSession = isset($_SESSION['user_id']) || !empty($_SESSION['guest_mode']);
+    $_SESSION['ntfy_reports'] = ($_SESSION['ntfy_reports'] ?? 0) + 1;
+    if (!$hasSession || !isKnownCsv($csvFile) || $_SESSION['ntfy_reports'] > 5) {
+        echo json_encode(["status" => "ignored"]); exit;
+    }
     $errors = is_array($jsonInput['errors'] ?? null) ? $jsonInput['errors'] : [];
     if ($errors) {
         $lines = array_map(function ($e) {
