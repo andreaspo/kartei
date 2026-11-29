@@ -1,6 +1,6 @@
 # AGENTS.md
 
-> **Herkunft:** erstellt von Claude Code (Sonnet 5), 2026-07-31 · gepflegt von Claude Code (Stand: 02.11.2026)
+> **Herkunft:** erstellt von Claude Code (Sonnet 5), 2026-07-31 · gepflegt von Claude Code (Stand: 29.11.2026)
 > **Einbindung:** Claude Code lädt diese Datei nicht selbst — `CLAUDE.md` zieht sie per `@AGENTS.md` nach.
 > Regeln immer hier pflegen, nie in der `CLAUDE.md`.
 
@@ -36,13 +36,13 @@ convert_excel_vokabeln.py  Konfigurierbarer Excel→CSV-Importer, KONFIGURATION-
 ## Teil-Auszüge einzelner Kapitel
 
 Neben den beiden Schuljahres-Dateien kann eine **Teilmenge einzelner Kapitel** als eigene
-CSV im Root liegen (derzeit `latein_Gym4_Kap15-17.csv` und `latein_Gym4_Kap18.csv`,
-beide aus `latein_Gym4.csv`). Sie erscheint durch `glob("*.csv")` automatisch im Dropdown.
+CSV im Root liegen (derzeit `latein_Gym4_Kap15-17.csv`, `latein_Gym4_Kap18.csv` und
+`latein_Gym4_Kap20.csv`, alle aus `latein_Gym4.csv`). Sie erscheint durch `glob("*.csv")` automatisch im Dropdown.
 
 Erzeugt wird sie aus derselben Excel-Quelle wie die Vollversionen, mit der Logik aus
-`convert_excel_vokabeln.py` (`kapitel_aus_lektion()`, `build_begriff()`, `BUCH_QUELLE`) —
-der KONFIGURATION-Block dort bleibt unverändert auf dem 14er-Split für die beiden
-Schuljahres-Dateien, der Auszug wird über ein separates Filterskript gezogen. So bleiben
+`convert_excel_vokabeln.py` — seit 29.11.2026 direkt per Parameter:
+`convert_excel_vokabeln.py --kapitel 20 --out latein_Gym4_Kap20.csv` (Bereich `15-17`
+möglich). Ohne Parameter bleibt der 14er-Split für die beiden Schuljahres-Dateien. So bleiben
 Format, Wortart-Klammern und Quellenangabe identisch zur Vollversion; Gegenprobe ist die
 Zeilenzahl (`grep -c '^"Kapitel 1[567]"' latein_Gym4.csv` muss zum Auszug passen).
 
@@ -103,11 +103,4 @@ mitbedacht werden: Jeder neue Auszug beginnt bei Fach 1.
 
 ## Offene Punkte
 
-- **Auszüge werden von Hand gezogen.** `convert_excel_vokabeln.py` kann bisher nur den
-  festen 14er-Split; ein Kapitelbereich als Parameter (`--kapitel 15-17 --out <datei>`)
-  wäre der nächste sinnvolle Schritt. Seit 02.11.2026 gibt es zwei Auszüge (Kapitel 15–17
-  und 18) — spätestens beim dritten lohnt sich der Parameter.
-- **`latein_Gym3_1by1.csv`** liegt unverändert im Root und ist damit im Dropdown, ohne dass
-  dokumentiert wäre, wie es sich von `latein_Gym3.csv` unterscheidet (467 statt 422
-  Zeilen). Vor dem Aufräumen mit dem User klären — aktiv genutzte CSVs werden nicht
-  ungefragt entfernt.
+Keine — offene Aufgaben stehen in `TODO.md`.
