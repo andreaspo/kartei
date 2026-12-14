@@ -19,7 +19,7 @@ Leichtgewichtiger, extrem schneller Spaced-Repetition Vokabel- und Begriffstrain
   - Latein Gymnasium 3. & 4. Klasse (`latein_Gym3.csv`, `latein_Gym4.csv`).
   - Auszug Kapitel 15–17 der 4. Klasse als eigene Sammlung (`latein_Gym4_Kap15-17.csv`).
   - Auszug Kapitel 18 der 4. Klasse als eigene Sammlung (`latein_Gym4_Kap18.csv`).
-  - Auszug Kapitel 20 der 4. Klasse als eigene Sammlung (`latein_Gym4_Kap20.csv`).
+  - Auszug Kapitel 19–20 der 4. Klasse als eigene Sammlung (`latein_Gym4_Kap19-20.csv`).
   - Auszug Kapitel 21 der 4. Klasse als eigene Sammlung (`latein_Gym4_Kap21.csv`).
   - ITIL 4 Foundation & Monitoring (`ITIL/`).
 - **Administrationsbereich (`admin.php`):**
@@ -47,7 +47,7 @@ kartei/
 ├── latein_Gym4.csv
 ├── latein_Gym4_Kap15-17.csv # Auszug Kapitel 15–17 aus latein_Gym4.csv
 ├── latein_Gym4_Kap18.csv # Auszug Kapitel 18
-├── latein_Gym4_Kap20.csv # Auszug Kapitel 20
+├── latein_Gym4_Kap19-20.csv # Auszug Kapitel 19–20
 ├── latein_Gym4_Kap21.csv # Auszug Kapitel 21
 ├── ITIL/                 # ITIL-Fragenkataloge
 ├── old-latein/           # Archivierte Vokabel-Rohdaten

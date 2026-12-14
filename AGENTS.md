@@ -37,11 +37,11 @@ convert_excel_vokabeln.py  Konfigurierbarer Excel→CSV-Importer, KONFIGURATION-
 
 Neben den beiden Schuljahres-Dateien kann eine **Teilmenge einzelner Kapitel** als eigene
 CSV im Root liegen (derzeit `latein_Gym4_Kap15-17.csv`, `latein_Gym4_Kap18.csv`,
-`latein_Gym4_Kap20.csv` und `latein_Gym4_Kap21.csv`, alle aus `latein_Gym4.csv`). Sie erscheint durch `glob("*.csv")` automatisch im Dropdown.
+`latein_Gym4_Kap19-20.csv` und `latein_Gym4_Kap21.csv`, alle aus `latein_Gym4.csv`). Sie erscheint durch `glob("*.csv")` automatisch im Dropdown.
 
 Erzeugt wird sie aus derselben Excel-Quelle wie die Vollversionen, mit der Logik aus
 `convert_excel_vokabeln.py` — seit 29.11.2026 direkt per Parameter:
-`convert_excel_vokabeln.py --kapitel 20 --out latein_Gym4_Kap20.csv` (Bereich `15-17`
+`convert_excel_vokabeln.py --kapitel 19-20 --out latein_Gym4_Kap19-20.csv` (Bereich `15-17`
 möglich). Ohne Parameter bleibt der 14er-Split für die beiden Schuljahres-Dateien. So bleiben
 Format, Wortart-Klammern und Quellenangabe identisch zur Vollversion; Gegenprobe ist die
 Zeilenzahl (`grep -c '^"Kapitel 1[567]"' latein_Gym4.csv` muss zum Auszug passen).
